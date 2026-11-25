@@ -1,0 +1,13 @@
+.legacy-loading,
+.legacy-error {
+  margin: 2rem auto;
+  max-width: 48rem;
+  padding: 1rem;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.legacy-error {
+  color: #8b1e2d;
+  background: #fff1f2;
+  border: 1px solid currentColor;
+}

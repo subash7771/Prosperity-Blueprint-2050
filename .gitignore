@@ -1,0 +1,13 @@
+node_modules/
+data/*
+!data/.gitkeep
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+coverage/
+dist/
+.hostinger/
+nepal_data-master/
+nepal_data-master.zip
