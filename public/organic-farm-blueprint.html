@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepal Commercial Organic Farm Blueprint (0.126 Hectares / 1,262 m²) | NijiLoot</title>
+<style>
+  :root {
+    --navy: #0b2545;
+    --navy2: #13315c;
+    --primary: #2d6a4f;
+    --primary-light: #40916c;
+    --secondary: #edf7f1;
+    --accent: #e9c46a;
+    --text: #1b263b;
+    --muted: #5c677d;
+    --border: #dce5ef;
+    --bg: #f7f9fc;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Mukta', 'Noto Sans Devanagari', 'Kalimati', 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    color: var(--text);
+    background-color: var(--bg);
+  }
+  .site-progress {
+    position: fixed;
+    z-index: 2100;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--accent), var(--primary-light), #90e0ef);
+    box-shadow: 0 1px 8px rgba(233,196,106,.55);
+    pointer-events: none;
+  }
+  header {
+    background: linear-gradient(135deg, rgba(7,25,48,.94), rgba(11,37,69,.79)),
+      url('/images/mount-everest-renjo-la.jpg') center 42% / cover;
+    color: var(--white);
+    padding: 1.5rem 1.5rem 5rem;
+    text-align: center;
+    position: relative;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1150px;
+    margin: 0 auto 4rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .brand-pill {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(233,196,106,.65);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .lang-btn {
+    background: var(--accent);
+    color: var(--navy);
+    border: 1px solid var(--accent);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+  .lang-btn:hover, .brand-pill:hover { background: var(--white); color: var(--navy); }
+  .hero-kicker {
+    display: inline-block;
+    background: rgba(233,196,106,.18);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: .35rem 1.1rem;
+    border-radius: 30px;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    margin-bottom: 1.4rem;
+  }
+  header h1 {
+    max-width: 950px;
+    margin: 0 auto 1rem;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    line-height: 1.3;
+    color: var(--accent);
+  }
+  header p {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    color: #dbe7f3;
+  }
+  nav {
+    display: flex;
+    justify-content: flex-start;
+    gap: .25rem;
+    overflow-x: auto;
+    background: rgba(11,37,69,.96);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: .7rem 1rem;
+    box-shadow: 0 2px 14px rgba(0,0,0,.25);
+  }
+  nav a {
+    flex: 0 0 auto;
+    padding: .5rem .75rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #dbe7f3;
+    font-weight: 600;
+    font-size: .86rem;
+    transition: background .25s, color .25s;
+  }
+  nav a:first-child { margin-left: auto; }
+  nav a:last-child { margin-right: auto; }
+  nav a:hover, nav a:focus-visible { background: var(--accent); color: var(--navy); }
+  .container {
+    max-width: 1150px;
+    margin: 2rem auto;
+    padding: 0 22px;
+  }
+  section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    margin-bottom: 2rem;
+    box-shadow: 0 12px 30px rgba(11,37,69,.08);
+    scroll-margin-top: 80px;
+  }
+  h2 {
+    color: var(--navy);
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    line-height: 1.35;
+    margin-bottom: .75rem;
+    border-bottom: 2px solid #e8edf3;
+    padding-bottom: .75rem;
+  }
+  h3 {
+    color: var(--navy);
+    font-size: 1.18rem;
+    margin: 1.4rem 0 0.6rem 0;
+  }
+  p.lead {
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--primary);
+    padding: 1.25rem;
+    border-radius: 14px;
+  }
+  .card:nth-child(2) { border-top-color: var(--accent); }
+  .card:nth-child(3) { border-top-color: var(--navy2); }
+  .card:nth-child(4) { border-top-color: var(--primary-light); }
+  .card strong {
+    display: block;
+    color: var(--navy);
+    font-size: 1.02rem;
+    margin-bottom: 0.35rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .tab-btn {
+    padding: 0.55rem 1.1rem;
+    border: 1px solid #cbd5e1;
+    background: var(--white);
+    color: var(--navy);
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--accent);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.68rem 0.85rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: var(--navy);
+    color: var(--white);
+    font-weight: 600;
+  }
+  tr:nth-child(even) { background-color: #f6f9fc; }
+  tr.total-row { background-color: #edf7f1; font-weight: 700; }
+  ul { margin: 0.75rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.45rem; }
+  .callout {
+    background: #fff8e1;
+    border-left: 4px solid var(--accent);
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin: 1.25rem 0;
+  }
+  .callout strong { color: var(--navy); }
+  /* Calculator Styles */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    background: var(--secondary);
+    padding: 1.25rem;
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .calc-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+    color: var(--navy);
+  }
+  .calc-group select, .calc-group input {
+    width: 100%;
+    padding: 0.55rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    background: var(--white);
+  }
+  .roi-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .roi-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary-light);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .roi-box span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .roi-box strong {
+    font-size: 1.35rem;
+    color: var(--navy);
+  }
+  /* Contact & Actions */
+  .action-bar {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+  }
+  .btn-wa {
+    background: #25D366;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.7rem 1.35rem;
+    border-radius: 30px;
+    font-weight: 700;
+    display: inline-block;
+  }
+  .btn-print {
+    background: var(--navy);
+    color: #ffffff;
+    border: none;
+    padding: 0.7rem 1.35rem;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+    background: var(--navy);
+    color: #dbe7f3;
+  }
+  .card, .roi-box {
+    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover, .roi-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 42px rgba(11,37,69,.16);
+    }
+  }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+  .ne { display: none; }
+  body.lang-ne .en { display: none; }
+  body.lang-ne .ne { display: inline; }
+  body.lang-ne div.ne, body.lang-ne p.ne, body.lang-ne li.ne, body.lang-ne h2.ne, body.lang-ne h3.ne { display: block; }
+  @media print {
+    nav, .site-progress, .lang-btn, .action-bar, .tabs, #inquiry { display: none !important; }
+    .tab-content { display: block; }
+    .reveal { opacity: 1; transform: none; }
+    section { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  }
+  @media screen and (max-width: 700px) {
+    .top-bar { margin-bottom: 2.5rem; }
+    header { padding-bottom: 3.5rem; }
+    table { display: block; overflow-x: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+    .card:hover, .roi-box:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-progress" aria-hidden="true"></div>
+<header>
+  <div class="top-bar">
+    <a class="brand-pill" href="/agri"><span class="en">← Back to agriculture</span><span class="ne">← कृषि पृष्ठमा फर्कनुहोस्</span></a>
+    <button class="lang-btn" onclick="toggleLang()">
+      <span class="en">नेपालीमा हेर्नुहोस् (Nepali)</span>
+      <span class="ne">Switch to English</span>
+    </button>
+  </div>
+  <div class="hero-kicker"><span class="en">NEPAL PROSPERITY BLUEPRINT 2050</span><span class="ne">नेपाल समृद्धि ब्लुप्रिन्ट २०५०</span></div>
+  <h1>
+    <span class="en">Nepal 0.126-Hectare (1,262 m²) Organic Farm Master Blueprint</span>
+    <span class="ne">नेपाल ०.१२६ हेक्टर (१,२६२ वर्ग मिटर) प्राङ्गारिक कृषि गुरुयोजना</span>
+  </h1>
+  <p class="en">Complete commercial blueprint for 2.48 Ropani / 3.73 Kattha land: All-region 12-month planting calendars, Jholmal &amp; vermicompost formulas, Nepal polyhouse &amp; drip irrigation budget, and live ROI calculator.</p>
+  <p class="ne">२.४८ रोपनी / ३.७३ कठ्ठा जग्गाको पूर्ण व्यावसायिक गुरुयोजना: तराई, पहाड र हिमाली क्षेत्रको १२ महिने बाली पात्रो, झोलमल र गड्यौला मल बनाउने विधि, प्लास्टिक घर (Polyhouse) र थोपा सिँचाइको लागत विवरण तथा नाफा हिसाब गर्ने क्याल्कुलेटर।</p>
+</header>
+
+<nav aria-label="Farm blueprint sections">
+  <a href="#layout"><span class="en">1. Land Layout</span><span class="ne">१. जग्गाको नक्साङ्कन</span></a>
+  <a href="#calendar"><span class="en">2. Planting Calendars</span><span class="ne">२. बाली पात्रो</span></a>
+  <a href="#bioinputs"><span class="en">3. Jholmal &amp; Compost</span><span class="ne">३. झोलमल र गड्यौला मल</span></a>
+  <a href="#budget"><span class="en">4. Polyhouse &amp; Drip Cost</span><span class="ne">४. लागत विवरण</span></a>
+  <a href="#calculator"><span class="en">5. ROI Calculator</span><span class="ne">५. नाफा क्याल्कुलेटर</span></a>
+  <a href="#inquiry"><span class="en">6. Contact / Print</span><span class="ne">६. सम्पर्क / प्रिन्ट</span></a>
+</nav>
+
+<main class="container">
+
+  <div class="callout" role="note">
+    <strong class="en">Illustrative, unverified planning example</strong>
+    <strong class="ne">उदाहरणका लागि मात्र; विवरण पुष्टि गरिएको छैन</strong>
+    <p class="en">Crop calendars, yields, prices, expenses, grants and bio-input recipes below are not verified recommendations or guarantees. Suitability varies by location, climate and market. Consult a local agricultural extension officer, obtain current supplier quotes, and check organic certification and food-safety requirements before investing or applying any input. Do not apply untreated manure or urine to edible crops; seek qualified advice on safe treatment and application intervals.</p>
+    <p class="ne">तलका बाली पात्रो, उत्पादन, मूल्य, लागत, अनुदान र जैविक मलका विधि प्रमाणित सिफारिस वा ग्यारेन्टी होइनन्। स्थान, मौसम र बजारअनुसार परिणाम फरक हुन्छ। लगानी वा कुनै मल प्रयोग गर्नुअघि स्थानीय कृषि प्राविधिकसँग सल्लाह लिनुहोस्, हालको मूल्य बुझ्नुहोस् र प्राङ्गारिक प्रमाणीकरण तथा खाद्य सुरक्षा मापदण्ड जाँच्नुहोस्। प्रशोधन नगरिएको गोबर वा पिसाब खाने बालीमा प्रयोग नगर्नुहोस्; सुरक्षित प्रशोधन र प्रयोगको समयबारे प्राविधिक सल्लाह लिनुहोस्।</p>
+  </main>
+
+  <!-- SECTION 1: LAND LAYOUT -->
+  <section id="layout">
+    <h2 class="en">1. Master Land Allocation (1,262 m² / 2.48 Ropani / 3.73 Kattha)</h2>
+    <h2 class="ne">१. जग्गाको वैज्ञानिक विभाजन (१,२६२ वर्ग मिटर / २.४८ रोपनी / ३.७३ कठ्ठा)</h2>
+    <p class="lead en">An example of dividing a 0.126-hectare plot into four zones; adapt the layout to local conditions and buyer requirements:</p>
+    <p class="lead ne">१,२६२ वर्ग मिटर जग्गालाई ४ भागमा विभाजन गर्ने एउटा उदाहरण; स्थानीय अवस्था र बजारको आवश्यकताअनुसार परिवर्तन गर्नुहोस्:</p>
+
+    <div class="grid-4">
+      <div class="card">
+        <strong><span class="en">Zone A: Protected Farming (800 m²)</span><span class="ne">क्षेत्र क: प्लास्टिक घर खेती (८०० वर्ग मि.)</span></strong>
+        <span class="en">Two commercial UV-stabilized polyhouses (400 m² each) with raised beds and inline drip irrigation for 3–4 harvests per year.</span>
+        <span class="ne">वर्षमा ३–४ बाली लिन सकिने गरी थोपा सिँचाइ र ड्याङसहितका ४०० वर्ग मिटरका २ वटा व्यावसायिक प्लास्टिक घर (Polyhouse)।</span>
+      </div>
+      <div class="card">
+        <strong><span class="en">Zone B: Border &amp; Spice Crops (150 m²)</span><span class="ne">क्षेत्र ख: डिल तथा मसला बाली (१५० वर्ग मि.)</span></strong>
+        <span class="en">Perimeter strips for pest-repelling marigold, lemongrass, organic ginger, turmeric, and seasonal leafy greens.</span>
+        <span class="ne">वरिपरि किरा भगाउने सयपत्री फूल, कागती घाँस, प्राङ्गारिक अदुवा, बेसार र मौसमी सागसब्जी खेती।</span>
+      </div>
+      <div class="card">
+        <strong><span class="en">Zone C: Bio-Input Unit (120 m²)</span><span class="ne">क्षेत्र ग: जैविक मल तथा विषादी एकाइ (१२० वर्ग मि.)</span></strong>
+        <span class="en">Shaded shed with 3 brick vermicompost pits and six 200L drums for brewing liquid <em>Jholmal</em> fertilizer and pest repellent.</span>
+        <span class="ne">छाप्रोमुनि ३ वटा पक्की गड्यौला मल बनाउने ट्याङ्की र झोलमल बनाउन ६ वटा २०० लिटरका ड्रमहरू।</span>
+      </div>
+      <div class="card">
+        <strong><span class="en">Zone D: Water &amp; Grading (192 m²)</span><span class="ne">क्षेत्र घ: पानी ट्याङ्की र ग्रेडिङ शेड (१९२ वर्ग मि.)</span></strong>
+        <span class="en">5,000L overhead tank / rainwater pond (80 m²) + clean washing, sorting, weighing, and packaging station (112 m²).</span>
+        <span class="ne">५,००० लिटरको पानी ट्याङ्की वा वर्षाको पानी संकलन पोखरी (८० वर्ग मि.) तथा तरकारी धुने, छान्ने र प्याकिङ गर्ने घर (११२ वर्ग मि.)।</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ALL-REGION PLANTING CALENDARS -->
+  <section id="calendar">
+    <h2 class="en">2. Month-by-Month Commercial Planting Calendar (Select Region)</h2>
+    <h2 class="ne">२. क्षेत्र अनुसारको १२ महिने व्यावसायिक बाली पात्रो</h2>
+    <p class="lead en">Click your ecological zone below to view the 12-month crop rotation schedule across Polyhouse A, Polyhouse B, and open border plots:</p>
+    <p class="lead ne">आफ्नो भौगोलिक क्षेत्र छान्नुहोस् र वर्षभरि लगाइने उच्च मूल्यका बालीहरूको तालिका हेर्नुहोस्:</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openRegion('hills', this)">
+        <span class="en">Mid-Hills (Kathmandu, Pokhara)</span><span class="ne">मध्य पहाड (काठमाडौँ, पोखरा)</span>
+      </button>
+      <button class="tab-btn" onclick="openRegion('terai', this)">
+        <span class="en">Terai (Plains)</span><span class="ne">तराई (मधेश क्षेत्र)</span>
+      </button>
+      <button class="tab-btn" onclick="openRegion('mountain', this)">
+        <span class="en">High Mountains</span><span class="ne">उच्च पहाड / हिमाली क्षेत्र</span>
+      </button>
+    </div>
+
+    <!-- MID-HILLS TAB -->
+    <div id="hills" class="tab-content active">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">Month</span><span class="ne">महिना</span></th>
+            <th><span class="en">Polyhouse A (400 m²)</span><span class="ne">प्लास्टिक घर 'क' (४०० वर्ग मि.)</span></th>
+            <th><span class="en">Polyhouse B (400 m²)</span><span class="ne">प्लास्टिक घर 'ख' (४०० वर्ग मि.)</span></th>
+            <th><span class="en">Open Field &amp; Key Tasks</span><span class="ne">खुला बारी र मुख्य कार्यहरू</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Jan (Poush/Magh)</strong></td><td>Harvest winter <strong>Strawberry &amp; Cherry Tomato</strong></td><td>Nursery for <strong>Bell Pepper (Capsicum) &amp; Cucumber</strong></td><td>Solarize beds; apply 2 tons vermicompost; brew Jholmal.</td></tr>
+          <tr><td><strong>Feb (Magh/Falgun)</strong></td><td>Clear winter crop; basal neem cake soil prep</td><td>Transplant <strong>Bell Peppers &amp; English Cucumbers</strong></td><td>Plant border <strong>Marigold &amp; Garlic</strong> pest barriers.</td></tr>
+          <tr><td><strong>Mar (Falgun/Chaitra)</strong></td><td>Transplant indeterminate <strong>Hybrid Tomatoes</strong></td><td>Trellising cucumbers; spray <em>Jholmal-2</em></td><td>Plant <strong>Organic Ginger &amp; Turmeric</strong> in 150 m² strip.</td></tr>
+          <tr><td><strong>Apr (Chaitra/Baisakh)</strong></td><td>Staking &amp; pruning tomatoes; drip <em>Jholmal-1</em></td><td><strong>Peak Harvest:</strong> Cucumbers &amp; Bell Peppers</td><td>Install 50% shade net if afternoon temp &gt; 30°C.</td></tr>
+          <tr><td><strong>May (Baisakh/Jestha)</strong></td><td><strong>First Harvest:</strong> Off-season Polyhouse Tomatoes</td><td>Continued Pepper harvest; sow <strong>Pole Beans</strong></td><td>Clean rainwater harvesting pond gutters before monsoon.</td></tr>
+          <tr><td><strong>Jun (Jestha/Ashadh)</strong></td><td><strong>Peak Harvest:</strong> Tomatoes (premium monsoon price)</td><td>Transplant monsoon <strong>Pole Beans &amp; Cherry Tomato</strong></td><td>Dig drainage trenches around polyhouses; harvest compost.</td></tr>
+          <tr><td><strong>Jul (Ashadh/Shrawan)</strong></td><td>Late tomato harvest; spray organic <em>Trichoderma</em></td><td>Trellising Beans &amp; Cherry Tomatoes</td><td>Weed ginger/turmeric; apply heavy leaf mulch.</td></tr>
+          <tr><td><strong>Aug (Shrawan/Bhadra)</strong></td><td>Sanitize soil; nursery for <strong>Broccoli &amp; Lettuce</strong></td><td><strong>Peak Harvest:</strong> Pole Beans &amp; Cherry Tomatoes</td><td>Collect wild nettle (<em>Sisnu</em>) &amp; <em>Titepati</em> for Jholmal.</td></tr>
+          <tr><td><strong>Sep (Bhadra/Ashwin)</strong></td><td>Transplant <strong>Exotic Lettuce, Kale &amp; Broccoli</strong></td><td>Plant <strong>Strawberry runners</strong> in nursery trays</td><td>Prepare strawberry raised beds with pine-needle mulch.</td></tr>
+          <tr><td><strong>Oct (Ashwin/Kartik)</strong></td><td><strong>Harvest:</strong> Salad greens &amp; Broccoli (Dashain/Tihar)</td><td>Transplant <strong>Strawberries &amp; Cherry Tomatoes</strong></td><td>Harvest green ginger for fresh urban market.</td></tr>
+          <tr><td><strong>Nov (Kartik/Mangsir)</strong></td><td>Fast-cycle <strong>Spinach, Coriander &amp; Swiss Chard</strong></td><td>Strawberry flowering; apply wood-ash &amp; vermiwash</td><td>Harvest mature <strong>Turmeric &amp; Ginger</strong>; slice &amp; solar-dry.</td></tr>
+          <tr><td><strong>Dec (Mangsir/Poush)</strong></td><td><strong>Harvest:</strong> Winter greens; close night curtains</td><td><strong>First Harvest:</strong> Winter Strawberries</td><td>Annual soil pH test &amp; drip irrigation filter cleaning.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TERAI TAB -->
+    <div id="terai" class="tab-content">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">Month</span><span class="ne">महिना</span></th>
+            <th><span class="en">Net-House A (400 m²)</span><span class="ne">नेट-हाउस 'क' (४०० वर्ग मि.)</span></th>
+            <th><span class="en">Net-House B (400 m²)</span><span class="ne">नेट-हाउस 'ख' (४०० वर्ग मि.)</span></th>
+            <th><span class="en">Open Field &amp; Key Tasks</span><span class="ne">खुला बारी र मुख्य कार्यहरू</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Jan (Poush/Magh)</strong></td><td><strong>Peak Harvest:</strong> Off-season Tomatoes &amp; Capsicum</td><td>Harvest <strong>Strawberries &amp; French Beans</strong></td><td>Protect nurseries from cold wave (<em>Sheetlahar</em>) with low tunnels.</td></tr>
+          <tr><td><strong>Feb (Magh/Falgun)</strong></td><td>Transplant early <strong>Bitter Gourd &amp; Cucumber</strong></td><td>Sow <strong>Muskmelon / Watermelon</strong> on mulched beds</td><td>Plant <strong>Turmeric &amp; Elephant Foot Yam (Oal)</strong> in borders.</td></tr>
+          <tr><td><strong>Mar (Falgun/Chaitra)</strong></td><td>Trellising gourds; drip fertigation with <em>Jholmal-1</em></td><td>Pollination &amp; fruit setting on melons</td><td>Install 50% green shade net + micro-sprinklers for cooling.</td></tr>
+          <tr><td><strong>Apr (Chaitra/Baisakh)</strong></td><td><strong>Peak Harvest:</strong> Bitter Gourd &amp; Cucumbers</td><td><strong>Harvest:</strong> Organic Muskmelons</td><td>Heavy mulching to retain soil moisture in 38°C+ heat.</td></tr>
+          <tr><td><strong>May (Baisakh/Jestha)</strong></td><td>Transplant heat-tolerant <strong>Okra &amp; Yardlong Bean</strong></td><td>Soil solarization (cover wet beds with clear plastic)</td><td>Brew neem-garlic <em>Jholmal-2</em> to control whiteflies &amp; mites.</td></tr>
+          <tr><td><strong>Jun (Jestha/Ashadh)</strong></td><td><strong>Harvest:</strong> Okra &amp; Yardlong Beans</td><td>Transplant raised-bed <strong>Monsoon Tomatoes</strong></td><td>Ensure raised beds are 12 inches high to prevent flood damage.</td></tr>
+          <tr><td><strong>Jul (Ashadh/Shrawan)</strong></td><td>Clear Okra; apply 2 tons vermicompost + neem cake</td><td>Staking &amp; fungal protection (<em>Trichoderma</em>)</td><td>Drain excess rainwater; harvest vermicompost batch.</td></tr>
+          <tr><td><strong>Aug (Shrawan/Bhadra)</strong></td><td>Nursery for early <strong>Cauliflower &amp; Chili</strong></td><td><strong>Peak Harvest:</strong> Monsoon Tomatoes (high price)</td><td>Plant border lemongrass &amp; marigold for autumn pest control.</td></tr>
+          <tr><td><strong>Sep (Bhadra/Ashwin)</strong></td><td>Transplant <strong>Early Cauliflower &amp; Coriander</strong></td><td>Transplant <strong>Bell Pepper &amp; Cherry Tomato</strong></td><td>Apply basal organic manure for winter crop cycle.</td></tr>
+          <tr><td><strong>Oct (Ashwin/Kartik)</strong></td><td><strong>Harvest:</strong> Early Cauliflower &amp; Coriander</td><td>Vegetative growth; install yellow sticky traps</td><td>Harvest early green turmeric &amp; ginger.</td></tr>
+          <tr><td><strong>Nov (Kartik/Mangsir)</strong></td><td>Transplant <strong>Winter Tomatoes &amp; Broccoli</strong></td><td><strong>First Harvest:</strong> Bell Peppers &amp; Cherry Tomatoes</td><td>Harvest mature turmeric; boil, slice, and dry for powdering.</td></tr>
+          <tr><td><strong>Dec (Mangsir/Poush)</strong></td><td>Staking winter tomatoes; spray <em>Jholmal-1</em></td><td><strong>Peak Harvest:</strong> Bell Peppers &amp; Cherry Tomatoes</td><td>Maintain drip lines and prepare spring nursery trays.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- HIGH MOUNTAINS TAB -->
+    <div id="mountain" class="tab-content">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="en">Month</span><span class="ne">महिना</span></th>
+            <th><span class="en">Orchard &amp; Agroforestry (950 m²)</span><span class="ne">फलफूल तथा जडीबुटी बगैँचा (९५० वर्ग मि.)</span></th>
+            <th><span class="en">Passive Solar Tunnel (200 m²)</span><span class="ne">सोलार टनेल (२०० वर्ग मि.)</span></th>
+            <th><span class="en">Key Mountain Farm Tasks</span><span class="ne">मुख्य हिमाली कृषि कार्यहरू</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Jan (Poush/Magh)</strong></td><td>Winter dormancy for <strong>High-Density Apple &amp; Walnut</strong></td><td>Harvest winter <strong>Spinach, Radish &amp; Garlic Greens</strong></td><td>Winter pruning of apple/walnut trees; apply Bordeaux paste.</td></tr>
+          <tr><td><strong>Feb (Magh/Falgun)</strong></td><td>Apply 15 kg vermicompost per tree pit</td><td>Sow early nursery for <strong>Cabbage, Carrot &amp; Peas</strong></td><td>Repair snow-damaged fencing and gravity drip pipes.</td></tr>
+          <tr><td><strong>Mar (Falgun/Chaitra)</strong></td><td>Plant new grafted <strong>Apple, Kiwi &amp; Timur</strong> saplings</td><td>Transplant <strong>Peas, Carrots &amp; Swiss Chard</strong></td><td>Mulch orchard basins with dry pine needles/forest litter.</td></tr>
+          <tr><td><strong>Apr (Chaitra/Baisakh)</strong></td><td>Flowering &amp; bee pollination in orchard</td><td>Vegetative growth; foliar spray of <em>Jholmal-1</em></td><td>Plant shade-loving <strong>Large Cardamom (Alainchi)</strong> under trees.</td></tr>
+          <tr><td><strong>May (Baisakh/Jestha)</strong></td><td>Fruit thinning on apples; weed cardamom clumps</td><td><strong>Harvest:</strong> Spring Peas, Radish &amp; Leafy Greens</td><td>Sow medicinal herbs (<em>Chiraito</em>) in shaded slopes.</td></tr>
+          <tr><td><strong>Jun (Jestha/Ashadh)</strong></td><td>Apply <em>Jholmal-2</em> on orchard leaves against aphids</td><td>Transplant summer <strong>Tomatoes &amp; Bell Peppers</strong></td><td>Clean rainwater harvesting tank during early monsoon.</td></tr>
+          <tr><td><strong>Jul (Ashadh/Shrawan)</strong></td><td>Monitor orchard drainage; foliar seaweed/vermiwash</td><td>Staking summer tomatoes inside warm tunnel</td><td>Collect high-altitude herbs for potent bio-pesticides.</td></tr>
+          <tr><td><strong>Aug (Shrawan/Bhadra)</strong></td><td><strong>Early Harvest:</strong> High-altitude Apples &amp; Plums</td><td><strong>Peak Harvest:</strong> Mountain Tomatoes &amp; Peppers</td><td>Prepare solar dryers for Timur, Apple slices &amp; Cardamom.</td></tr>
+          <tr><td><strong>Sep (Bhadra/Ashwin)</strong></td><td><strong>Main Harvest:</strong> Apples, Walnuts &amp; Timur</td><td>Harvest late summer crops; sow winter greens</td><td>Grade &amp; pack fresh apples in cushioned cartons for cities.</td></tr>
+          <tr><td><strong>Oct (Ashwin/Kartik)</strong></td><td><strong>Harvest:</strong> Large Cardamom capsules &amp; Kiwi</td><td>Transplant cold-hardy <strong>Kale, Spinach &amp; Coriander</strong></td><td>Cure &amp; smoke-dry Cardamom; sun-dry Timur &amp; Walnuts.</td></tr>
+          <tr><td><strong>Nov (Kartik/Mangsir)</strong></td><td>Post-harvest orchard sanitation &amp; compost application</td><td>Close double-layer polyhouse thermal curtains</td><td>Vacuum-pack dried spices &amp; nuts for export/urban buyers.</td></tr>
+          <tr><td><strong>Dec (Mangsir/Poush)</strong></td><td>Mulch root zones heavily before snowfall</td><td><strong>Harvest:</strong> Winter tunnel greens for local lodges</td><td>Annual tool maintenance and compost pit turning.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: JHOLMAL & VERMICOMPOST -->
+  <section id="bioinputs">
+    <h2 class="en">3. Step-by-Step Bio-Input Manual: Jholmal &amp; Vermicompost</h2>
+    <h2 class="ne">३. झोलमल र गड्यौला मल उत्पादन गर्ने पूर्ण विधि</h2>
+    <p class="lead en">These recipes are examples requiring local technical, food-safety and certification review; cost savings and organic certification are not guaranteed.</p>
+    <p class="lead ne">यी विधि उदाहरण मात्र हुन्; स्थानीय प्राविधिक, खाद्य सुरक्षा र प्रमाणीकरणसम्बन्धी जाँच आवश्यक छ। खर्च बचत र प्राङ्गारिक प्रमाणीकरणको ग्यारेन्टी छैन।</p>
+
+    <h3 class="en">A. Vermicompost Unit (Yield: 1,500–2,000 kg every 60 days)</h3>
+    <h3 class="ne">क. गड्यौला मल (Vermicompost) उत्पादन विधि (प्रति ६० दिनमा १,५००–२,००० केजी)</h3>
+    <ul>
+      <li class="en"><strong>1. Pit Setup:</strong> Build 3 brick-and-cement beds under shade, each measuring <strong>10 ft × 3 ft × 2 ft</strong>, with a slight floor slope and drain pipe to collect liquid <em>Vermiwash</em>.</li>
+      <li class="ne"><strong>१. ट्याङ्की निर्माण:</strong> छाप्रोमुनि १० फिट लम्बाइ × ३ फिट चौडाइ × २ फिट उचाइका ३ वटा पक्की ट्याङ्की बनाउनुहोस् र झोल (Vermiwash) संकलन गर्न सानो निकास राख्नुहोस्।</li>
+      <li class="en"><strong>2. Pre-Composting (15 Days):</strong> Mix 70% semi-dried cow/buffalo dung with 30% chopped green farm waste. Heap outside for 15 days and sprinkle water so initial heat escapes before adding worms.</li>
+      <li class="ne"><strong>२. प्रारम्भिक कुहाउने प्रक्रिया (१५ दिन):</strong> ७०% अर्ध-सुकेको गोबर र ३०% हरियो घाँसपात मिसाएर बाहिर १५ दिनसम्म थुपार्नुहोस् र पानी छर्केर तातोपन हटाउनुहोस्।</li>
+      <li class="en"><strong>3. Worm Release:</strong> Spread a 3-inch bedding of dry leaves/coir, fill with 1.5 ft of cooled dung mix, and release <strong>2.5 kg of Red Wiggler worms (<em>Eisenia fetida</em>)</strong> per bed.</li>
+      <li class="ne"><strong>३. गड्यौला छाड्ने:</strong> ट्याङ्कीको पिँधमा ३ इन्च सुकेको पात बिछ्याई १.५ फिट चिसो गोबर भर्नुहोस् र प्रति ट्याङ्की २.५ केजी रातो गड्यौला (Eisenia fetida) छाड्नुहोस्।</li>
+      <li class="en"><strong>4. Moisture &amp; Harvesting:</strong> Cover with wet jute sacks and sprinkle water every 2–3 days (keep 50–60% moisture). After 45–60 days, pile compost into cones so worms move down, and harvest the dark granular top castings.</li>
+      <li class="ne"><strong>४. चिस्यान र संकलन:</strong> जुटको बोराले छोपेर २–३ दिनमा पानी छर्कनुहोस्। ४५–६० दिनपछि मल चियापत्ती जस्तो दानेदार बनेपछि थुप्रो बनाई माथिल्लो मल संकलन गर्नुहोस्।</li>
+    </ul>
+
+    <h3 class="en">B. Liquid Jholmal Recipes (200-Liter Drum Scale)</h3>
+    <h3 class="ne">ख. झोलमल बनाउने सूत्र (२०० लिटर ड्रमको परिमाण)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th><span class="en">Component</span><span class="ne">सामग्री</span></th>
+          <th><span class="en">Jholmal-1 (Growth &amp; Soil Fertilizer)</span><span class="ne">झोलमल-१ (बोटबिरुवाको खाद्यतत्व)</span></th>
+          <th><span class="en">Jholmal-2 (Organic Pest &amp; Fungus Repellent)</span><span class="ne">झोलमल-२ (रोग तथा किरा नियन्त्रक)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Livestock Urine</strong></td>
+          <td>50 Liters cow/buffalo urine (aged 3–5 days)</td>
+          <td>60 Liters cow/buffalo urine (aged 3–5 days)</td>
+        </tr>
+        <tr>
+          <td><strong>Fresh Cow Dung</strong></td>
+          <td>25 kg fresh dung (microbial starter)</td>
+          <td>10 kg fresh dung</td>
+        </tr>
+        <tr>
+          <td><strong>Crushed Botanicals</strong></td>
+          <td>15 kg Stinging Nettle (<em>Sisnu</em>) + 10 kg Legume/Comfrey leaves</td>
+          <td>15 kg Neem + 10 kg Mugwort (<em>Titepati</em>) + 5 kg <em>Asuro</em> + 5 kg Lantana</td>
+        </tr>
+        <tr>
+          <td><strong>Catalysts &amp; Spices</strong></td>
+          <td>2 kg Jaggery (<em>Chaku/Sakhar</em>) + 2 kg Chickpea flour (<em>Besan</em>)</td>
+          <td>2 kg crushed Garlic + 1 kg Hot Chili + 1 kg Turmeric + 1 kg Jaggery</td>
+        </tr>
+        <tr>
+          <td><strong>Fermentation</strong></td>
+          <td>Top up to 200L total volume. Stir 5 mins daily. Example fermentation: <strong>15–25 days</strong>; safety is not established by time alone.</td>
+          <td>Top up to 200L total volume. Stir 5 mins daily. Example fermentation: <strong>20–30 days</strong>; safety is not established by time alone.</td>
+        </tr>
+        <tr>
+          <td><strong>How to Apply</strong></td>
+          <td>Dilute <strong>1L Jholmal-1 : 5L Water</strong>; apply to roots every 15 days.</td>
+          <td>Filter &amp; dilute <strong>1L Jholmal-2 : 8L Water</strong>; spray leaves every 10–14 days.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 4: COST BREAKDOWN -->
+  <section id="budget">
+    <h2 class="en">4. Nepal Setup Cost Breakdown (Polyhouse, Drip &amp; Bio-Units)</h2>
+    <h2 class="ne">४. नेपालको बजार मूल्य अनुसारको विस्तृत लागत विवरण</h2>
+    <p class="lead en">Itemized capital expenditure (CAPEX) for building two 400 m² GI polyhouses (800 m² total), drip irrigation, water storage, and compost units on 1,262 m²:</p>
+    <p class="lead ne">१,२६२ वर्ग मिटर जग्गामा ८०० वर्ग मिटरको जी.आई. प्लास्टिक घर, थोपा सिँचाइ, पानी ट्याङ्की र मल एकाइ निर्माणको अनुमानित लागत:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th><span class="en">Item / Infrastructure</span><span class="ne">संरचना / सामग्री</span></th>
+          <th><span class="en">Technical Specifications</span><span class="ne">प्राविधिक विवरण</span></th>
+          <th><span class="en">Cost (NPR)</span><span class="ne">अनुमानित लागत (रु.)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. GI Polyhouse Frame (800 m²)</strong></td><td>2 tunnels (400 m² each), 2" &amp; 1.5" B-class Galvanized Iron pipes, concrete footings &amp; labor (@ NPR 425/m²).</td><td>NPR 3,40,000</td></tr>
+        <tr><td><strong>2. UV Polyfilm &amp; Insect Net</strong></td><td>200-micron 5-layer UV polyfilm roof, 40-mesh side insect net, aluminum zig-zag lock profiles.</td><td>NPR 1,35,000</td></tr>
+        <tr><td><strong>3. Drip Irrigation &amp; Mulching</strong></td><td>1,200m inline drip laterals, sub-main PVC, screen filter, venturi injector (for Jholmal), silver-black mulch film.</td><td>NPR 65,000</td></tr>
+        <tr><td><strong>4. Water Tank &amp; Pump</strong></td><td>5,000L 3-layer HDPE overhead tank + 1 HP water pump &amp; plumbing fittings.</td><td>NPR 75,000</td></tr>
+        <tr><td><strong>5. Vermicompost &amp; Jholmal Unit</strong></td><td>3 brick vermicompost beds with shed, 8 kg Red Wiggler worms, six 200L plastic drums.</td><td>NPR 55,000</td></tr>
+        <tr><td><strong>6. Soil Prep &amp; Initial Seeds</strong></td><td>5 tons initial FYM/compost, 300 kg neem/mustard cake, bio-fence saplings, first-cycle seedlings.</td><td>NPR 50,000</td></tr>
+        <tr><td><strong>7. Grading &amp; Packing Shed</strong></td><td>112 m² shaded sorting station, digital platform scale, 20 harvest crates, washing sink.</td><td>NPR 45,000</td></tr>
+        <tr class="total-row">
+          <td colspan="2"><span class="en">TOTAL GROSS SETUP COST (BEFORE GRANTS)</span><span class="ne">कुल प्रारम्भिक लागत (सरकारी अनुदान बाहेक)</span></td>
+          <td>NPR 7,65,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong><span class="en">Nepal Government Subsidy &amp; Bamboo Option:</span><span class="ne">सरकारी अनुदान तथा कम लागतको विकल्प:</span></strong>
+      <ul>
+        <li class="en"><strong>Possible grants:</strong> Ask your municipal agriculture unit or PMAMP office about current eligibility, eligible costs and award conditions. Funding and percentages are not guaranteed.</li>
+        <li class="ne"><strong>सम्भावित अनुदान:</strong> हालको योग्यता, अनुदान लाग्ने खर्च र सर्तबारे पालिकाको कृषि शाखा वा प्रधानमन्त्री कृषि आधुनिकीकरण परियोजना कार्यालयमा बुझ्नुहोस्। अनुदान वा प्रतिशत सुनिश्चित छैन।</li>
+        <li class="en"><strong>Treated Bamboo Alternative:</strong> Using treated local bamboo instead of GI steel pipes saves ~<strong>NPR 2,00,000</strong> upfront (lasting 3–4 years vs. 12–15 years for GI steel).</li>
+        <li class="ne"><strong>बाँसको संरचना विकल्प:</strong> जी.आई. पाइपको सट्टा उपचार गरिएको बाँस प्रयोग गर्दा सुरुको लागत करिब <strong>रु. २,००,०००</strong> ले कम हुन्छ।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE ROI CALCULATOR -->
+  <section id="calculator">
+    <h2 class="en">5. Interactive Farm Profit &amp; ROI Calculator</h2>
+    <h2 class="ne">५. व्यावसायिक नाफा तथा लगानी फिर्ता (ROI) क्याल्कुलेटर</h2>
+    <p class="lead en">Illustrative scenario only: fixed revenue and operating-cost assumptions are not verified and may omit labor, land, financing, depreciation and other costs. Enter only a confirmed grant amount for this project. The mountain layout differs from the two-polyhouse budget; do not use this estimate for an orchard without a separate budget.</p>
+    <p class="lead ne">यो नमुना हिसाब मात्र हो: आम्दानी र सञ्चालन खर्चका अनुमान प्रमाणित छैनन् र श्रम, जग्गा, ऋण, ह्रासकट्टी वा अन्य खर्च छुटेका हुन सक्छन्। यस आयोजनाका लागि पुष्टि भएको अनुदान रकम मात्र राख्नुहोस्। हिमाली बगैँचाको ढाँचा दुई प्लास्टिक घरको बजेटभन्दा फरक छ; छुट्टै बजेट बनाउनुहोस्।</p>
+
+    <div class="calc-grid">
+      <div class="calc-group">
+        <label for="calc-region"><span class="en">Ecological Region</span><span class="ne">भौगोलिक क्षेत्र</span></label>
+        <select id="calc-region" onchange="calculateROI()">
+          <option value="hills">Mid-Hills (Kathmandu / Pokhara)</option>
+          <option value="terai">Terai (Plains)</option>
+          <option value="mountain">High Mountains (Spices &amp; Orchard)</option>
+        </select>
+      </div>
+      <div class="calc-group">
+        <label for="calc-structure"><span class="en">Polyhouse Structure</span><span class="ne">प्लास्टिक घरको प्रकार</span></label>
+        <select id="calc-structure" onchange="calculateROI()">
+          <option value="gi">GI Galvanized Steel (NPR 7,65,000)</option>
+          <option value="bamboo">Treated Bamboo Frame (NPR 5,65,000)</option>
+        </select>
+      </div>
+      <div class="calc-group">
+        <label for="calc-subsidy"><span class="en">Confirmed grant amount (NPR)</span><span class="ne">पुष्टि भएको अनुदान रकम (रु.)</span></label>
+        <input id="calc-subsidy" type="number" min="0" step="1" value="0" oninput="calculateROI()" aria-describedby="grant-error">
+        <p id="grant-error" role="alert"></p>
+      </div>
+    </div>
+
+    <div class="roi-results">
+      <div class="roi-box">
+        <span><span class="en">Your Net Setup Cost</span><span class="ne">खुद प्रारम्भिक लगानी</span></span>
+        <strong id="res-capex">NPR 7,65,000</strong>
+      </div>
+      <div class="roi-box">
+        <span><span class="en">Est. Annual Gross Revenue (Yr 2+)</span><span class="ne">वार्षिक कुल आम्दानी (दोस्रो वर्षदेखि)</span></span>
+        <strong id="res-rev">NPR 9,50,000</strong>
+      </div>
+      <div class="roi-box">
+        <span><span class="en">Example revenue minus listed operating costs</span><span class="ne">नमुना आम्दानीबाट उल्लेखित सञ्चालन खर्च कटाउँदा</span></span>
+        <strong id="res-profit">NPR 7,30,000</strong>
+      </div>
+      <div class="roi-box">
+        <span><span class="en">Estimated Payback Period</span><span class="ne">लगानी फिर्ता हुने समय</span></span>
+        <strong id="res-payback">1.05 Years</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CONTACT & EXPORT -->
+  <section id="inquiry">
+    <h2 class="en">6. Contact &amp; Offline Print</h2>
+    <h2 class="ne">६. सम्पर्क तथा अफलाइन प्रिन्ट</h2>
+    <p class="lead en">Contact NijiLoot about this example or print the blueprint for field use.</p>
+    <p class="lead ne">यस उदाहरणबारे NijiLoot लाई सम्पर्क गर्नुहोस् वा गुरुयोजना प्रिन्ट गर्नुहोस्।</p>
+
+    <div class="action-bar">
+      <a class="btn-wa" href="https://wa.me/41786682760?text=Hello%20NijiLoot%2C%20I%20want%20to%20ask%20about%20the%200.126%20Hectare%20Organic%20Farm%20Blueprint." target="_blank" rel="noopener noreferrer">
+        <span class="en">Chat on WhatsApp (NijiLoot Agri)</span><span class="ne">व्हाट्सएपमा कुरा गर्नुहोस्</span>
+      </a>
+      <button class="btn-print" onclick="window.print()">
+        <span class="en">Print / Save as PDF Blueprint</span><span class="ne">PDF सेभ वा प्रिन्ट गर्नुहोस्</span>
+      </button>
+    </div>
+
+  </section>
+
+</div>
+
+<footer>
+  <p><strong>www.nijiloot.online</strong> • Nepal Commercial Organic Farming Master Blueprint (0.126 Hectares / 1,262 m² / 2.48 Ropani / 3.73 Kattha)</p>
+</footer>
+
+<script>
+  function toggleLang() {
+    document.body.classList.toggle('lang-ne');
+    document.documentElement.lang = document.body.classList.contains('lang-ne') ? 'ne' : 'en';
+    calculateROI();
+  }
+
+  function openRegion(regionId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(regionId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function formatNPR(num) {
+    return 'NPR ' + Math.round(num).toLocaleString('en-IN');
+  }
+
+  function calculateROI() {
+    const region = document.getElementById('calc-region').value;
+    const structure = document.getElementById('calc-structure').value;
+    const grantInput = document.getElementById('calc-subsidy');
+    const grantError = document.getElementById('grant-error');
+    const baseCapex = structure === 'gi' ? 765000 : 565000;
+    const subsidy = grantInput.valueAsNumber;
+    if (!Number.isFinite(subsidy) || subsidy < 0 || subsidy > baseCapex) {
+      grantError.textContent = document.body.classList.contains('lang-ne')
+        ? 'अनुदान रकम शून्य र कुल प्रारम्भिक लागतको बीचमा राख्नुहोस्।'
+        : 'Enter a grant amount between zero and the total setup cost.';
+      ['res-capex', 'res-rev', 'res-profit', 'res-payback'].forEach(id => {
+        document.getElementById(id).textContent = '—';
+      });
+      return;
+    }
+    grantError.textContent = '';
+    const netCapex = baseCapex - subsidy;
+
+    let grossRev = 950000;
+    let opex = 220000;
+
+    if (region === 'terai') {
+      grossRev = 880000;
+      opex = 200000;
+    } else if (region === 'mountain') {
+      grossRev = 780000;
+      opex = 150000;
+    }
+
+    const netProfit = grossRev - opex;
+    const payback = (netCapex / netProfit).toFixed(2);
+
+    document.getElementById('res-capex').innerText = formatNPR(netCapex);
+    document.getElementById('res-rev').innerText = formatNPR(grossRev);
+    document.getElementById('res-profit').innerText = formatNPR(netProfit);
+    document.getElementById('res-payback').innerText = payback + ' Years';
+  }
+</script>
+
+<script>
+  const progress = document.querySelector('.site-progress');
+  function updateProgress() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${scrollable > 0 ? window.scrollY / scrollable : 0})`;
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    }), { threshold: 0.05 });
+    document.querySelectorAll('main section').forEach(section => {
+      section.classList.add('reveal');
+      observer.observe(section);
+    });
+  }
+</script>
+
+</body>
+</html>

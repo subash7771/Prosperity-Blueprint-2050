@@ -107,6 +107,10 @@ database.exec(`
   );
   CREATE INDEX IF NOT EXISTS civic_reports_status_created
     ON civic_reports(status, created_at DESC);
+  CREATE TABLE IF NOT EXISTS site_visitors (
+    visitor_hash TEXT PRIMARY KEY,
+    first_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
 `);
 const userColumns = new Set(database.prepare('PRAGMA table_info(users)').all().map(column => column.name));
 for (const [column, definition] of [
@@ -703,6 +707,16 @@ async function verifyPassword(password, storedHash) {
 }
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+app.post('/api/visitors', (req, res) => {
+  const visitorId = typeof req.body?.visitorId === 'string' ? req.body.visitorId : '';
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitorId)) {
+    return res.status(400).json({ error: 'A valid visitor identifier is required.' });
+  }
+  const visitorHash = crypto.createHash('sha256').update(visitorId).digest('hex');
+  database.prepare('INSERT OR IGNORE INTO site_visitors (visitor_hash) VALUES (?)').run(visitorHash);
+  const visitor = database.prepare('SELECT COUNT(*) AS total FROM site_visitors').get();
+  res.json({ visitors: visitor.total });
+});
 app.get('/api/government-updates', async (req, res, next) => {
   try {
     const sourceId = typeof req.query.source === 'string' ? req.query.source : 'all';

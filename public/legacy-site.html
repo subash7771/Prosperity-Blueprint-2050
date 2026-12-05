@@ -482,8 +482,19 @@ td b{color:var(--green)}
 .final blockquote span{color:var(--gold);font-weight:700}
 .final .keys{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
 .final .key{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:8px 22px;font-size:.9rem}
-footer{background:#071a30;color:#9fb3c8;text-align:center;padding:26px 16px;font-size:.85rem}
+footer{background:#071a30;color:#9fb3c8;text-align:center;padding:34px 16px 26px;font-size:.85rem}
 footer b{color:var(--gold)}
+.footer-tools{margin:0 auto 20px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.footer-clock{padding:9px 14px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.06);text-align:left;color:#dce6ef;font-size:.75rem;line-height:1.55}
+.footer-clock-line{display:flex;gap:8px;align-items:baseline;white-space:nowrap}
+.footer-clock-tag{min-width:20px;color:var(--gold);font-size:.62rem;font-weight:800;letter-spacing:.08em}
+.footer-clock-value{font-variant-numeric:tabular-nums}
+.visitor-counter{padding:9px 14px;border-radius:12px;background:linear-gradient(145deg,var(--green),#08613c);color:#fff;text-align:center;display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:center;border:1px solid rgba(255,255,255,.16)}
+.visitor-counter .visitor-icon{font-size:1.1rem;line-height:1;grid-row:1 / span 2}
+.visitor-count{display:block;font-size:1.35rem;line-height:1;font-weight:900;color:#fff}
+.visitor-label{display:block;font-size:.76rem;color:#dcebe4}
+.visitor-note{display:none}
+@media(max-width:420px){.footer-clock-line{white-space:normal}}
 
 /* RESOURCES */
 .res-group{margin-bottom:34px}
@@ -748,6 +759,7 @@ body.nav-preview-open{overflow:hidden}
         </button>
         <ul class="dropdown-menu" id="nav-sectors">
           <li><a href="#agri" target="_self" data-ne="कृषि" data-en="Agriculture">कृषि</a></li>
+          <li><a href="/organic-farm-blueprint.html" target="_self" data-ne="प्राङ्गारिक फार्म गुरुयोजना" data-en="Organic Farm Blueprint">प्राङ्गारिक फार्म गुरुयोजना</a></li>
           <li><a href="#livestock" target="_self" data-ne="पशुपालन" data-en="Livestock">पशुपालन</a></li>
           <li><a href="#tourism" target="_self" data-ne="पर्यटन" data-en="Tourism">पर्यटन</a></li>
           <li><a href="#education" target="_self" data-ne="शिक्षा र कृत्रिम बुद्धिमत्ता" data-en="Education & AI">शिक्षा र कृत्रिम बुद्धिमत्ता</a></li>
@@ -1698,6 +1710,7 @@ body.nav-preview-open{overflow:hidden}
       <span class="tag" data-ne="भाग ११" data-en="PART 11">भाग ११</span>
       <h2 data-ne="कृषि गहिराइ: नेपालका १० सर्वाधिक मूल्यवान विधिहरू" data-en="Agriculture Deep-Dive: Nepal's 10 Most Valuable Methods">कृषि गहिराइ: नेपालका १० सर्वाधिक मूल्यवान विधिहरू</h2>
       <p data-ne="प्रत्येक विधि — कसरी गर्ने, कति लगानी, कति लाभ, कहाँ उत्तम, र कुन नेपाली संस्थाले सहयोग गर्छ।" data-en="Each method: how it works, investment, returns, best region, and which Nepali institution supports it.">प्रत्येक विधि — कसरी गर्ने, कति लगानी, कति लाभ, कहाँ उत्तम, र कुन नेपाली संस्थाले सहयोग गर्छ।</p>
+      <p><a href="/organic-farm-blueprint.html" data-ne="सानो प्राङ्गारिक फार्मको नमुना गुरुयोजना हेर्नुहोस् →" data-en="Explore the small organic farm example blueprint →">सानो प्राङ्गारिक फार्मको नमुना गुरुयोजना हेर्नुहोस् →</a></p>
     </div>
 
     <div class="agri-intro reveal">
@@ -2388,6 +2401,18 @@ body.nav-preview-open{overflow:hidden}
 </div>
 
 <footer>
+  <div class="footer-tools">
+    <div class="footer-clock" aria-label="Nepali and English date and time">
+      <div class="footer-clock-line"><span class="footer-clock-tag">NE</span><span class="footer-clock-value" id="footer-nepali-date-time"></span></div>
+      <div class="footer-clock-line"><span class="footer-clock-tag">EN</span><span class="footer-clock-value" id="footer-english-date-time"></span></div>
+    </div>
+    <div class="visitor-counter" aria-live="polite">
+      <span class="visitor-icon" aria-hidden="true">👥</span>
+      <strong class="visitor-count" id="visitor-count">—</strong>
+      <span class="visitor-label" data-ne="कुल आगन्तुक" data-en="Total visitors">कुल आगन्तुक</span>
+      <small class="visitor-note" data-ne="प्रत्येक ब्राउजरलाई एक पटक" data-en="Counted once per browser">प्रत्येक ब्राउजरलाई एक पटक</small>
+    </div>
+  </div>
   <b data-ne="समृद्धि ब्लुप्रिन्ट २०५०" data-en="Prosperity Blueprint 2050">समृद्धि ब्लुप्रिन्ट २०५०</b>
   <span data-ne=" · गाउँको समृद्धि = देशको समृद्धि" data-en=" · Village prosperity = National prosperity"> · गाउँको समृद्धि = देशको समृद्धि</span>
   <div><a href="#nijiloot-reports" target="_self" data-open-nijiloot data-ne="Nijiloot उजुरी र सामाजिक सञ्जाल" data-en="Nijiloot Reports and Social Media">Nijiloot उजुरी र सामाजिक सञ्जाल</a></div>
@@ -2976,6 +3001,67 @@ if(typeof nijilootDialog.showModal==='function'){
 }
 loadNijilootReports();
 window.addEventListener('site-language-change',loadNijilootReports);
+const calendarBsMonthNames={
+  ne:['वैशाख','जेठ','असार','साउन','भदौ','असोज','कार्तिक','मंसिर','पुष','माघ','फागुन','चैत'],
+  en:['Baisakh','Jestha','Asar','Shrawan','Bhadra','Aswin','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra']
+};
+function calendarLanguage(){
+  return document.documentElement.lang==='en'?'en':'ne';
+}
+function calendarNumber(value,language=calendarLanguage()){
+  if(language==='en')return String(value);
+  return String(value).replace(/[0-9]/g,digit=>'०१२३४५६७८९'[Number(digit)]);
+}
+function renderFooterDateTime(){
+  const nepaliElement=document.getElementById('footer-nepali-date-time');
+  const englishElement=document.getElementById('footer-english-date-time');
+  if(!nepaliElement||!englishElement)return;
+  const now=new Date();
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{
+    timeZone:'Asia/Kathmandu',year:'numeric',month:'numeric',day:'numeric'
+  }).formatToParts(now).filter(part=>part.type!=='literal').map(part=>[part.type,Number(part.value)]));
+  const nepalDate=new Date(parts.year,parts.month-1,parts.day);
+  const bs=typeof window.NepaliDate==='function'?new window.NepaliDate(nepalDate).getBS():null;
+  const nepaliTime=now.toLocaleTimeString('ne-NP',{
+    timeZone:'Asia/Kathmandu',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true
+  });
+  const englishTime=now.toLocaleTimeString('en-US',{
+    timeZone:'Asia/Kathmandu',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true
+  });
+  nepaliElement.textContent=bs
+    ? `${calendarNumber(bs.date,'ne')} ${calendarBsMonthNames.ne[bs.month]} ${calendarNumber(bs.year,'ne')} · ${nepaliTime}`
+    : `${now.toLocaleDateString('ne-NP',{timeZone:'Asia/Kathmandu'})} · ${nepaliTime}`;
+  englishElement.textContent=`${now.toLocaleDateString('en-GB',{
+    timeZone:'Asia/Kathmandu',day:'numeric',month:'short',year:'numeric'
+  })} · ${englishTime}`;
+}
+renderFooterDateTime();
+setInterval(renderFooterDateTime,1000);
+async function loadVisitorCount(){
+  const count=document.getElementById('visitor-count');
+  try{
+    let visitorId;
+    try{visitorId=localStorage.getItem('npb-visitor-id');}catch(error){}
+    if(!visitorId){
+      visitorId=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,value=>
+        (Number(value)^crypto.getRandomValues(new Uint8Array(1))[0]&15>>Number(value)/4).toString(16));
+      try{localStorage.setItem('npb-visitor-id',visitorId);}catch(error){}
+    }
+    const response=await fetch('/api/visitors',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({visitorId})
+    });
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Unable to load visitor count.');
+    count.textContent=Number(data.visitors).toLocaleString(calendarLanguage()==='ne'?'ne-NP':'en-GB');
+  }catch(error){
+    count.textContent='—';
+    count.title=calendarLanguage()==='ne'?'आगन्तुक संख्या अहिले उपलब्ध छैन':'Visitor count is unavailable right now';
+  }
+}
+window.addEventListener('site-language-change',loadVisitorCount);
+loadVisitorCount();
 function fbNow(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
 const fbWelcomeMessage={authorNe:'समृद्धि डेस्क',authorEn:'Prosperity Desk',textNe:'नमस्ते! Facebook मा सुरक्षित लग इन गरी सार्वजनिक राय, प्रश्न वा सुझाव साझा गर्नुहोस्। सबै प्रयोगकर्ताको सन्देश सबै दर्शकले देख्छन्।',textEn:'Hello! Sign in with Facebook to share a public opinion, question or suggestion. Every submitted message is visible to all visitors.'};
 let fbChatHistory=[{sender:'incoming',...fbWelcomeMessage,time:fbNow()}];
@@ -3188,7 +3274,8 @@ window.addEventListener('scroll', () => {
 links.forEach(link => link.addEventListener('click', () => {
   closeNav();
   dropdowns.forEach(closeDropdown);
-  const target=document.querySelector(link.getAttribute('href'));
+  const href=link.getAttribute('href');
+  const target=href && href.startsWith('#') ? document.querySelector(href) : null;
   if(target){
     target.classList.remove('section-flash');
     window.setTimeout(()=>target.classList.add('section-flash'),motionReduced?0:320);

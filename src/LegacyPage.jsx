@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import NepaliDate from 'nepali-date-converter';
 
 const sectionIds = new Set([
   'economy',
@@ -69,6 +70,7 @@ export default function LegacyPage() {
 
     async function loadLegacyPage() {
       try {
+        window.NepaliDate = NepaliDate;
         const response = await fetch('/legacy-site.html', { signal: controller.signal });
         if (!response.ok) throw new Error(`Unable to load the website (${response.status}).`);
         const source = await response.text();

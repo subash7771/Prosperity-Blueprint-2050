@@ -21,6 +21,8 @@ In a second terminal, start the API server:
 npm run dev:server
 ```
 
+Keep both terminals running. If Vite reports `ECONNREFUSED 127.0.0.1:3000`, start the API server with `npm run dev:server` and check its output for errors.
+
 Open the Vite URL shown in the first terminal (normally <http://127.0.0.1:5173>). The Vite server proxies API and authentication requests to Express on port 3000.
 
 Run `npm run build` before `npm start` to build the frontend into `dist/`; the Express server serves that production build. The Express server commands load `.env` automatically when it exists.
@@ -46,6 +48,8 @@ Run `npm run build` before `npm start` to build the frontend into `dist/`; the E
 Keep `public/legacy-site.html`, `auth.js`, `report.js`, `locations.json`, `locations-LICENSE.txt`, the `images/` directory, and the backend files together unless their paths are also updated in `backend/server.js`.
 
 Nijiloot information, social contacts, and the report form are available in a homepage dialog. Older `/links` URLs redirect to the Nijiloot section. The form submits through `/api/reports`.
+
+The Sectors dropdown and agriculture section link to `/organic-farm-blueprint.html`, a standalone illustrative farm plan. Its crop, bio-input and financial assumptions require local verification; inquiries use WhatsApp rather than an online submission form.
 
 The homepage blueprint introduction opens a bilingual plan dialog with proposed project templates for ten areas and a local implementation process. These are planning proposals, not approved projects or fixed budgets.
 
@@ -84,7 +88,7 @@ The local defaults are:
 - `PORT=3000`
 - local SQLite storage under `data/`
 
-OAuth, email, and MySQL are optional. The server uses the local SQLite database when MySQL variables are omitted.
+OAuth, email, and MySQL are optional. Accounts use SQLite; reports use SQLite when MySQL is not configured. Public chat posting requires MySQL.
 
 For public deployment, set:
 
