@@ -406,7 +406,7 @@ if (verificationFromLink) {
     })
     .then(providers => {
       googleSignInEnabled = providers.google === true;
-      oauthOptions.hidden = !googleSignInEnabled;
+      oauthOptions.hidden = !googleSignInEnabled || !authAccount.hidden || !verificationPanel.hidden;
     })
     .catch(() => {
       googleSignInEnabled = false;

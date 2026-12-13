@@ -128,7 +128,7 @@ export default function LegacyPage() {
         targetId = '';
       }
     }
-    if (targetId) document.getElementById(targetId)?.scrollIntoView();
+    if (targetId && targetId !== 'account') document.getElementById(targetId)?.scrollIntoView();
   }, [loaded, location.hash, sectionId, shouldRedirectLinks]);
 
   if (shouldRedirectLinks) return <Navigate to="/#nijiloot-reports" replace />;
